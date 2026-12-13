@@ -1,0 +1,4 @@
+User-agent: *
+# Pages carry a noindex tag; files that cannot carry one are kept out of crawling.
+Disallow: /*.pdf$
+Disallow: /*.pptx$
