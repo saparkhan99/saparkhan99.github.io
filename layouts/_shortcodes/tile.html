@@ -1,0 +1,34 @@
+{{/*
+  One grid item: a photo (opens full size on click) or a clip.
+  src     : file in the page bundle (.jpg/.png/.mp4)
+  caption : text under the item (Markdown allowed)
+  poster  : optional poster image for clips (defaults to <src>.jpg)
+  loop    : "true" -> silent autoplaying loop (for short motion clips); otherwise player controls
+  wide    : "true" -> spans two grid columns
+  fit     : "contain" -> show the whole image (diagrams/figures) instead of cropping to 4:3
+*/}}
+{{- $src := .Get "src" -}}
+{{- $res := .Page.Resources.GetMatch $src -}}
+{{- if not $res }}{{ errorf "tile: %q not found in %s" $src .Page.File.Path }}{{ end -}}
+{{- $wide := eq (.Get "wide") "true" -}}
+<figure class="media-tile{{ if $wide }} media-tile--wide{{ end }}">
+{{- if eq $res.MediaType.MainType "video" -}}
+  {{- $posterName := .Get "poster" | default (replace $src (path.Ext $src) ".jpg") -}}
+  {{- $poster := .Page.Resources.GetMatch $posterName -}}
+  {{- if eq (.Get "loop") "true" }}
+  <video class="media-video" autoplay muted loop playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }}>
+  {{- else }}
+  <video class="media-video" controls playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }}>
+  {{- end }}
+    <source src="{{ $res.RelPermalink }}" type="video/mp4">
+  </video>
+{{- else -}}
+  {{- $thumb := $res.Fit "900x900 jpg q80" -}}
+  <a href="{{ $res.RelPermalink }}" target="_blank" rel="noopener">
+    <img class="media-img{{ if eq (.Get "fit") "contain" }} media-img--contain{{ end }}" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ .Get "caption" | default $src | markdownify | plainify }}">
+  </a>
+{{- end -}}
+{{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+{{- end }}
+</figure>

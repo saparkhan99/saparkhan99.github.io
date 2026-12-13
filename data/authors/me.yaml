@@ -1,0 +1,118 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+name:
+  display: Saparkhan Kassymbekov
+  given: Saparkhan
+  family: Kassymbekov
+role: Master's student in Robotics, KAIST
+bio: |
+  I am a roboticist by training and by interest. I hold a Bachelor's degree in
+  Robotics and Mechatronics from Nazarbayev University and am completing a
+  Master's in Robotics at KAIST (February 2027). My work has spanned
+  human–robot interaction, social robots and drones; my current interest is
+  autonomous driving, especially end-to-end driving.
+
+affiliations:
+  - name: KAIST AXE Lab
+    url: https://axelab.kaist.ac.kr/
+
+links:
+  - icon: at-symbol
+    url: mailto:saparkhan.kassymbek@kaist.ac.kr
+    label: E-mail Me
+  - icon: brands/github
+    url: https://github.com/saparkhan99
+
+interests:
+  - End-to-end Autonomous Driving
+  - Human–Robot Interaction
+  - Social Robots
+  - Drones
+
+education:
+  - degree: Master's Degree, The Robotics Program
+    institution: KAIST, Daejeon, Republic of Korea
+    start: 2024-09-01
+    end: 2027-02-28
+    summary: Expected February 2027.
+  - degree: Bachelor's Degree, Robotics and Mechatronics
+    institution: Nazarbayev University, Astana, Kazakhstan
+    end: 2023-06-30
+    summary: GPA 3.53/4.0. Credits earned 256.
+
+experience:
+  - role: Researcher
+    org: KAIST AXE Lab (formerly VDC Lab), Daejeon
+    start: 2024-08-01
+    summary: |
+      - Developed **DICE**, a training framework for **generate-and-select planners** that achieves **state-of-the-art** closed-loop performance on the **HUGSIM** benchmark (HD-Score 44.0).
+      - Developed a post-training framework that repurposes **state-to-latent alignment** for **closed-loop recovery training** without 3DGS simulation, an alternative to methods that render out-of-distribution states.
+      - Participating researcher in the national project *E2E Autonomous Driving Reference Data Construction and Core Technology Development* (2026).
+      - Member of the KAIST AXE Lab team that won the **Innovation Award** in the 2026 AlpaSim E2E Closed-Loop Challenge ([project](/projects/alpasim-axe/)).
+  - role: Co-Founder
+    org: SmartView Innovations, Astana
+    start: 2023-05-01
+    summary: |
+      - Decreased **inspection time by 50%** and **exposure time to chemical materials by 85%** by developing an automated system for monitoring irrigation sprinklers in gold-mining heap-leaching pads.
+      - Fine-tuned **VideoMAE's encoder** with a classification head to classify working and non-working sprinklers from limited video samples of the heap-leaching pad, achieving 94.5% accuracy.
+      - Created a **pipeline that localises the sprinklers** in the heap-leaching pad by converting GPS to pixels and pixels to GPS with the triangulation method.
+      - Photos and videos: [SmartView project page](/projects/smartview/).
+  - role: Robotics Engineer
+    org: NOVATORS, Astana
+    start: 2023-01-01
+    end: 2024-12-31
+    summary: |
+      - Developed a prototype of the social conversational robot [MIRAI](/projects/mirai/), **leading a team of engineers** in the development process.
+      - Designed a system that **reproduces a robot's social behaviour** by combining direct and inverse kinematics of the 3-DOF motion platform, image processing, TTS and automatic speech recognition on the NVIDIA Jetson Xavier platform.
+  - role: Research Assistant
+    org: HRI Lab, Nazarbayev University, Astana
+    start: 2022-09-01
+    end: 2024-08-31
+    summary: |
+      - Improved the human–drone interaction process in prohibited smoking areas by researching the human reaction to drone gestures in a Wizard-of-Oz experimental setup.
+      - Created a pipeline that uses a **reinforcement learning Q-learning algorithm** to adapt the behaviour of the NAO robot to the characteristics of children with ASD, based on their engagement score.
+  - role: Research Assistant
+    org: ISSAI, Astana
+    start: 2021-06-01
+    end: 2021-12-31
+    summary: |
+      - Implemented a neural-network-based RRT* path planning algorithm with better planning speed than the conventional RRT* algorithm ([code](https://github.com/saparkhan99/rrt_dubins)).
+  - role: Business and Development Manager (volunteer)
+    org: AIESEC in Astana
+    start: 2020-02-01
+    end: 2021-02-28
+    summary: |
+      - Organized the AIESEC Talks forum, which increased young people's awareness of IT trends by inviting prominent IT figures of the country to speak.
+      - Organized the "Top Talents" case championship, where students showcased their skills in a competition to land a job at companies such as McKinsey & Company or Astana Hub.
+  - role: Outgoing Exchange Manager (volunteer)
+    org: AIESEC in Astana
+    start: 2019-02-01
+    end: 2020-02-29
+    summary: |
+      - Prepared and sent six people to AIESEC international volunteering jobs for cross-cultural exchange.
+
+awards:
+  - title: Innovation Award (team), Physical AI AV Track (PAI-AV)
+    awarder: AlpaSim E2E Closed Loop Challenge 2026
+    date_label: '2026'
+    images: [awards/alpasim-certificate.jpg]
+    summary: Results shared at the NeurIPS 2026 World Models in Physical AI Workshop. [Report](https://arxiv.org/abs/2611.30511) · [Challenge results](https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/) · [Project](/projects/alpasim-axe/)
+    icon: hero/trophy
+  - title: Yandex Cloud Prize ($20,000 grant)
+    awarder: Industry 4.0 Startup Battle, Digital Almaty 2024
+    date_label: February 2024
+    images: [awards/yandex-2024-stage.jpg, awards/yandex-2024-team.jpg]
+    summary: "With SmartView. [Reference](https://optimism.kz/2024/02/05/a-record-of-digital-almaty-2024-more-than-30-thousand-people-visited-the-forum/) · [Project](/projects/smartview/)"
+    icon: hero/trophy
+  - title: 2nd place ($7,000 grant)
+    awarder: Industry 4.0 Startup Battle
+    date_label: June 2023
+    images: [awards/industry4-2023-stage.jpg, awards/industry4-2023-board.jpg]
+    summary: "With SmartView. [Reference](https://techgarden.kz/news/show/144) · [Project](/projects/smartview/)"
+    icon: hero/trophy
+  - title: Special Prize Award ($5,000 grant)
+    awarder: Visa Kazakhstan's Business Springboard Competition
+    images: [awards/visa-stage.jpg]
+    summary: With our social robot MIRAI. [Reference](https://sites.google.com/view/hrilab/news?authuser=0) · [Project](/projects/mirai/)
+    icon: hero/trophy

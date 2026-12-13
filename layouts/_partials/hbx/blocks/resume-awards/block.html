@@ -1,0 +1,52 @@
+{{/* Awards block override: same data as the theme block (data/authors/<user>.yaml awards),
+     plus `images` (paths under assets/media/, shown as photos on the card) and `date_label`
+     (free text, e.g. "June 2023"). Awards keep the order they have in the YAML file, and
+     no "Present" fallback is printed when an award has no date. */}}
+{{ $block := .wcBlock }}
+{{ $content := $block.content }}
+{{ if not (reflect.IsMap $content) }}{{ $content = dict }}{{ end }}
+{{ $username := "me" }}
+{{ with index $content "username" }}{{ $username = strings.TrimSpace (printf "%v" .) }}{{ end }}
+{{ $profile := partial "functions/get_author_profile" $username }}
+{{ $title := index $content "title" | default "" }}
+
+<div class="awards-wrap mx-auto">
+  <div class="mb-8 text-3xl font-bold text-center text-gray-900 dark:text-white">{{ $title | markdownify | emojify }}</div>
+  <div class="flex flex-col gap-10">
+  {{ range $profile.awards }}
+    {{ $award_title := index . "title" | plainify }}
+    {{ $imgs := slice }}
+    {{ range (index . "images") }}
+      {{ $r := resources.Get (printf "media/%s" .) }}
+      {{ if not $r }}{{ errorf "awards: image %q not found under assets/media/" . }}{{ end }}
+      {{ $imgs = $imgs | append $r }}
+    {{ end }}
+    <div class="award-card bg-white border border-gray-200 rounded-xl shadow dark:bg-gray-800 dark:border-gray-700">
+      {{ with $imgs }}
+      <div class="award-photos award-photos--{{ len . }}">
+        {{ range . }}
+          {{ $t := .Fit "1400x1000 jpg q82" }}
+          <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">
+            <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ $award_title }}">
+          </a>
+        {{ end }}
+      </div>
+      {{ end }}
+      <div class="award-text">
+        <h5 class="mb-2 text-2xl font-semibold tracking-tight text-gray-900 dark:text-white flex items-center gap-2">
+          {{ with index . "icon" }}
+          <span class="inline-flex items-center justify-center w-7 h-7 text-primary-600 dark:text-primary-300">
+            {{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-6 h-6'") }}
+          </span>
+          {{ end }}
+          <span>{{ index . "title" | markdownify | emojify }}</span>
+        </h5>
+        <div class="mb-3 text-sm text-gray-500 dark:text-gray-300">
+          {{ index . "awarder" }}{{ with index . "date_label" }} &#8729; {{ . }}{{ end }}
+        </div>
+        {{ with index . "summary" }}<div class="font-normal text-gray-600 dark:text-gray-400 prose max-w-none">{{ . | markdownify | emojify }}</div>{{ end }}
+      </div>
+    </div>
+  {{ end }}
+  </div>
+</div>

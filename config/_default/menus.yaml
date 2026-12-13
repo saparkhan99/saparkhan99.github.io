@@ -1,0 +1,13 @@
+main:
+  - name: Bio
+    url: /
+    weight: 10
+  - name: Publications
+    url: /#papers
+    weight: 11
+  - name: Projects
+    url: /#projects
+    weight: 15
+  - name: Experience
+    url: experience/
+    weight: 20

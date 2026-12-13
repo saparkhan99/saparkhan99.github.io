@@ -1,0 +1,4 @@
+{{/* Responsive grid of photos/clips. Usage: {{< media-grid >}} {{< tile ... >}} ... {{< /media-grid >}} */}}
+<div class="media-grid not-prose{{ with .Get "class" }} {{ . }}{{ end }}">
+{{ .Inner }}
+</div>

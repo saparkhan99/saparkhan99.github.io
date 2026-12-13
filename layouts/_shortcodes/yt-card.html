@@ -1,0 +1,16 @@
+{{/*
+  YouTube card: a local thumbnail with a play button that opens the video on YouTube.
+  Works on hosts that block third-party iframes.
+  id    : YouTube video id
+  thumb : thumbnail image in the page bundle
+  label : caption shown over the bottom of the thumbnail
+*/}}
+{{- $id := .Get "id" -}}
+{{- $res := .Page.Resources.GetMatch (.Get "thumb") -}}
+{{- if not $res }}{{ errorf "yt-card: %q not found in %s" (.Get "thumb") .Page.File.Path }}{{ end -}}
+{{- $t := $res.Fit "1280x720 jpg q82" -}}
+<a class="yt-card not-prose" href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener" aria-label="Watch on YouTube: {{ .Get "label" }}">
+  <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ .Get "label" }}">
+  <span class="yt-play"><span></span></span>
+  {{ with .Get "label" }}<span class="yt-label">{{ . }} &middot; YouTube</span>{{ end }}
+</a>

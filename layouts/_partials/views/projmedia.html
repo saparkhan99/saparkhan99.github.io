@@ -1,0 +1,24 @@
+{{/* Project row: large live clip (bundle teaser.mp4, poster teaser.jpg) or featured image, then title, summary and a link. */}}
+{{ $item := .item }}
+{{ $video := $item.Resources.GetMatch "teaser.mp4" }}
+{{ $poster := $item.Resources.GetMatch "teaser.jpg" }}
+{{ $img := partial "functions/get_featured_image.html" $item }}
+<div class="pubmedia-item projmedia-item">
+  <div class="pubmedia-thumb">
+    {{- if $video }}
+      <a href="{{ $item.RelPermalink }}" aria-label="{{ $item.Title }}">
+        <video autoplay muted loop playsinline preload="metadata"{{ with $poster }} poster="{{ .RelPermalink }}"{{ end }}>
+          <source src="{{ $video.RelPermalink }}" type="video/mp4">
+        </video>
+      </a>
+    {{- else if $img }}
+      {{- $t := $img.Fit "1100x800 jpg q85" }}
+      <a href="{{ $item.RelPermalink }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ $item.Title }}"></a>
+    {{- end -}}
+  </div>
+  <div class="pubmedia-body">
+    <a href="{{ $item.RelPermalink }}" class="pubmedia-title">{{ $item.Title }}</a>
+    {{ with $item.Summary }}<p class="pubmedia-summary">{{ . | plainify | htmlUnescape }}</p>{{ end }}
+    <p class="pubmedia-links"><a href="{{ $item.RelPermalink }}" class="projmedia-more text-primary-600 dark:text-primary-300">More details &rarr;</a></p>
+  </div>
+</div>
