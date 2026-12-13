@@ -15,9 +15,6 @@ links:
   - type: custom
     label: Challenge results
     url: https://nvidia-alpasime2eclosedloopchallenge2026.hf.space/
-  - type: custom
-    label: Project
-    url: /projects/alpasim-axe/
 hugoblox:
   ids:
     arxiv: '2611.30511'

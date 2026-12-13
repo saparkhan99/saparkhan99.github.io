@@ -4,7 +4,7 @@ authors: [me, Abi Rahman Syamil, Joonhee Lim, Hailemichael Molla Gashaw, Dongsuk
 date: '2026-12-01'
 publication_types: ['manuscript']
 publication:
-  name: "Under review. arXiv preprint forthcoming"
+  name: "Under review at a leading international conference · Basis of M.S. Thesis (KAIST)"
 summary: A training framework for generate-and-select planners that achieves state-of-the-art closed-loop performance on the HUGSIM benchmark (HD-Score 44.0).
 featured: true
 teaser: A plug-in edit policy for generate-and-select planners that adds distinct candidates for execution and scorer training. **State-of-the-art closed-loop HD-Score 44.0 on HUGSIM.**

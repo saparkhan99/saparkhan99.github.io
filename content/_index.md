@@ -40,7 +40,7 @@ sections:
     content:
       title: Projects
       count: 0
-      text: Robots, drones and driving systems I have built, with photos and videos of the real hardware.
+      text: Autonomous driving infrastructure, drones, and robotic systems I have built.
       filters:
         folders:
           - projects

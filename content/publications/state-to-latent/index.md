@@ -4,7 +4,7 @@ authors: [me, Abi Rahman Syamil, Joonhee Lim, Yongjae Lee, Dongsuk Kum]
 date: '2026-11-01'
 publication_types: ['paper-conference']
 publication:
-  name: "Korean Society of Automotive Engineers (KSAE) 2026 Fall Conference (proceedings forthcoming)"
+  name: "Korean Society of Automotive Engineers (KSAE) 2026 Fall Conference"
   short_name: "KSAE 2026"
 summary: A post-training framework that repurposes state-to-latent alignment for closed-loop recovery training without 3DGS simulation.
 featured: true
@@ -12,6 +12,9 @@ teaser: Closed-loop post-training of an end-to-end planner through state-to-late
 links:
   - type: pdf
     url: /publications/state-to-latent/paper.pdf
+  - type: custom
+    label: Proceedings
+    url: https://drive.google.com/drive/folders/1uEIpXlKuWwrsonvVkFn9bvOQqvp77n0P?usp=drive_link
   - type: slides
     url: /publications/state-to-latent/slides.pptx
 image:
