@@ -35,23 +35,17 @@ NavMax executes the official NAVSIM-v2 pipeline in double precision without rast
 
 Evaluated on all **12,146 `navtest` scenes** (and verified further on 1,024 scenes with 128 candidates each), NavMax matches the official CPU evaluator to floating-point round-off (`EPDMS*` denotes EPDMS without the human-behavior filter):
 
-| Metric | Official Evaluator | NavMax (GPU) |
-| :--- | :---: | :---: |
-| **EPDMS\*** | 81.328616 | 81.328617 |
-| **EPDMS** | 84.708735 | 84.708737 |
-| **Scenes differing (NC, DAC, DDC, TLC, TTC, LK, HC, EC)** | — | 0 scenes |
-| **Largest EP difference** | — | 7.0 × 10<sup>−7</sup> |
+{{< media-grid class="media-grid--table-narrow" >}}
+{{< tile src="table_parity.png" fit="contain" caption="NavMax against the official evaluator across all 12,146 navtest scenes." >}}
+{{< /media-grid >}}
 
 ## Speed & Scaling
 
 Measured per-scene scoring time (ms) as a function of candidates per scene on `navtest`, and total scoring time for DICE's training timed jointly (`512 scenes × 705 trajectories` per step, `2,010 steps`; *all edges* disables the banded map check):
 
-| Setup | 128 cand. | 512 cand. | 705 cand. | 1,024 cand. | Joint Step | Joint Training |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **CPU, 64 cores** | 38 ms | 137 ms | 303 ms | 417 ms | 144.4 s | 80.6 h |
-| **1 GPU, all edges** | 106 ms | 348 ms | 447 ms | 630 ms | 231.0 s | 129.0 h |
-| **1 GPU** | 42 ms | 77 ms | 97 ms | 126 ms | 50.9 s | 28.4 h |
-| **4 GPUs** | **11 ms** | **20 ms** | **25 ms** | **34 ms** | **12.7 s** | **7.1 h** |
+{{< media-grid class="media-grid--table" >}}
+{{< tile src="table_speed.png" fit="contain" caption="Scoring time per scene (ms) and joint DICE training scoring time: NavMax on 1 and 4 GPUs vs. the 64-core CPU evaluator." >}}
+{{< /media-grid >}}
 
 ## What Makes NavMax Fast
 

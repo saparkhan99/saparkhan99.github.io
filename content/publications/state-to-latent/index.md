@@ -30,7 +30,7 @@ abstract: >-
   decoder. These results demonstrate an efficient approach to improving recovery behavior under covariate shift.
 ---
 
-> **Key Result:** Repurposing state-to-latent alignment for closed-loop recovery improves Latent TransFuser (LTF) on **NAVSIM v2 `navhard`** from **23.2 → 25.9 EPDMS (+2.7)** — matching 65k-frame 3DGS SimScale (**26.0**) within **0.1 EPDMS** using only **17.8k** state-simulator samples, **no 3DGS rendering**, and **decoder-only** updates.
+> **Key Result:** Repurposing state-to-latent alignment for closed-loop recovery improves Latent TransFuser (LTF) on **NAVSIM v2 navhard** from **23.2 → 25.9 EPDMS (+2.7)** — matching 65k-frame 3DGS SimScale (**26.0**) within **0.1 EPDMS** using only **17.8k** state-simulator samples, **no 3DGS rendering**, and **decoder-only** updates.
 
 ## Motivation: Closed-Loop Recovery Without Image Rendering
 
@@ -47,38 +47,38 @@ Our core idea is to **generate out-of-distribution recovery supervision directly
 First, we pre-train a camera-only **Latent TransFuser (LTF)** baseline (image encoder + GRU planning decoder) on real-world NAVSIM `navtrain` demonstrations (~103k frames). Next, following SynAD, we freeze the image encoder and train a **State-to-Latent Transformer** to map structured BEV map states from the same scenes into the encoder's `64 × 8 × 8` latent representation.
 
 {{< media-grid class="media-grid--single" >}}
-{{< tile src="stage1-alignment.png" fit="contain" caption="Stage 1: Pre-training the image encoder and planning decoder on real driving data (left), followed by training the State-to-Latent Transformer to match frozen encoder latents from BEV map states (right)." >}}
+{{< tile src="stage1-pretrain.png" fit="contain" caption="Stage 1: Pre-training the image encoder and planning decoder on real driving data (left), followed by training the State-to-Latent Transformer to match frozen encoder latents from BEV map states (right)." >}}
 {{< /media-grid >}}
 
-### Stage 2 & 3: Closed-Loop Sample Collection & Joint Post-Training
+### Stage 2: Closed-Loop OOD Sample Collection
 
-- **Stage 2 — Selective OOD Collection:** The frozen State-to-Latent Transformer and pretrained planning decoder roll out closed-loop in the reactive `nuPlan` simulator (receding-horizon 1-step execution with IDM-reactive surrounding traffic). Whenever the predicted trajectory scores **EPDMS < 0.8**, we query **PDM-Closed** as a state expert planner to record a corrective trajectory `(map state, expert label)`, yielding **17.8k** recovery samples.
-- **Stage 3 — Joint Decoder-Only Post-Training:** Keeping both the image encoder and the State-to-Latent Transformer frozen, we fine-tune **only the planning decoder** jointly on the 17.8k simulated recovery samples (<i>L</i><sub>CL</sub>) and real-world human demonstrations (<i>L</i><sub>IL</sub>), improving recovery under covariate shift while preventing behavioral drift.
+The frozen State-to-Latent Transformer and pretrained planning decoder roll out closed-loop in the reactive `nuPlan` simulator (receding-horizon 1-step execution with IDM-reactive surrounding traffic). Whenever the predicted trajectory scores **EPDMS < 0.8**, we query **PDM-Closed** as a state expert planner to record a corrective trajectory `(map state, expert label)`, yielding **17.8k** recovery samples.
 
 {{< media-grid class="media-grid--single" >}}
-{{< tile src="stages23-posttraining.png" fit="contain" caption="(a) Closed-loop rollout and selective EPDMS < 0.8 recovery labeling with PDM-Closed; (b) Joint decoder-only post-training on simulated recovery states and real-world human demonstrations." >}}
+{{< tile src="stage2-collection.png" fit="contain" caption="Stage 2: Closed-loop rollout in the nuPlan simulator with selective EPDMS < 0.8 filtering and PDM-Closed expert labeling." >}}
 {{< /media-grid >}}
 
-## Quantitative Results on NAVSIM v2 `navhard`
+### Stage 3: Joint Decoder-Only Post-Training
+
+Keeping both the image encoder and the State-to-Latent Transformer frozen, we fine-tune **only the planning decoder** jointly on the 17.8k simulated recovery samples (<i>L</i><sub>CL</sub>) and real-world human demonstrations (<i>L</i><sub>IL</sub>), improving recovery under covariate shift while preventing behavioral drift.
+
+{{< media-grid class="media-grid--single" >}}
+{{< tile src="stage3-posttrain.png" fit="contain" caption="Stage 3: Joint decoder-only post-training on simulated recovery states (top branch) and real-world human demonstrations (bottom branch)." >}}
+{{< /media-grid >}}
+
+## Quantitative Results on NAVSIM v2 navhard
 
 ### Efficiency vs. Performance
 
-| Method | Extra Samples | Image Synthesis | Trainable Modules | `navhard` EPDMS ↑ |
-| :--- | :---: | :---: | :---: | :---: |
-| **Latent TransFuser (LTF)** | 0 | — | Baseline | 23.2 |
-| **LTF + SimScale (65k)** | 65k rendered frames | 3DGS | Full model | **26.0 (+2.8)** |
-| **LTF + Ours (17.8k)** | **17.8k state samples** | **None** | **Planning decoder only** | **25.9 (+2.7)** |
+{{< media-grid class="media-grid--table" >}}
+{{< tile src="table_efficiency.png" fit="contain" caption="Comparison against 3DGS-based SimScale post-training: our approach matches SimScale within 0.1 EPDMS using 3.6× fewer extra samples, zero image synthesis, and decoder-only updates." >}}
+{{< /media-grid >}}
 
-### Full Metric Breakdown (`navhard` Stage 1 & Stage 2)
+### Full Metric Breakdown (navhard Stage 1 & Stage 2)
 
-| Method | Stage | NC ↑ | DAC ↑ | DDC ↑ | TLC ↑ | EP ↑ | TTC ↑ | LK ↑ | HC ↑ | EC ↑ | EPDMS ↑ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Latent TransFuser (LTF)** | S1 | 96.2 | 79.6 | 99.1 | 99.6 | 84.1 | **95.1** | 94.2 | **97.6** | **79.1** | 23.2 |
-| | S2 | 77.9 | 70.2 | 84.3 | 98.1 | 85.1 | 75.8 | 45.4 | 95.8 | **76.0** | |
-| **LTF + SimScale (65k)** | S1 | **97.1** | 80.4 | **99.9** | 99.3 | **84.9** | 94.4 | **95.3** | **97.6** | 76.9 | **26.0 (+2.8)** |
-| | S2 | **84.4** | 66.4 | **91.6** | **98.5** | **93.4** | 78.3 | **62.0** | 95.7 | 40.7 | |
-| **LTF + Ours (17.8k)** | S1 | 95.9 | **80.9** | 99.1 | **99.8** | 83.8 | 94.9 | 94.4 | **97.6** | 77.8 | 25.9 (+2.7) |
-| | S2 | 80.9 | **71.0** | 84.5 | 98.0 | 84.7 | **79.1** | 46.1 | **96.2** | 69.3 | |
+{{< media-grid class="media-grid--table" >}}
+{{< tile src="table_navhard.png" fit="contain" caption="Table 1: Planning performance on NAVSIM v2 navhard (Stage 1 and Stage 2). Parentheses show EPDMS gain over the LTF baseline." >}}
+{{< /media-grid >}}
 
 ## Key Takeaways & Limitations
 

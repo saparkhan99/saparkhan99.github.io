@@ -1,0 +1,50 @@
+{{/* Table of Contents override: respects site.Params.hugoblox.content.toc.enable and omits empty sidebar when disabled. */}}
+{{- $site_toc := true -}}
+{{- with site.Params.hugoblox.content.toc.enable -}}
+  {{- $site_toc = . -}}
+{{- else -}}
+  {{- if eq site.Params.hugoblox.content.toc.enable false -}}
+    {{- $site_toc = false -}}
+  {{- end -}}
+{{- end -}}
+{{- $toc := .Params.toc | default $site_toc -}}
+
+{{- if $toc -}}
+{{- $on_this_page := T "on_this_page" -}}
+{{- $edit_this_page := T "edit_page" -}}
+<nav class="hb-toc order-last hidden w-64 shrink-0 xl:block print:hidden px-4" aria-label="table of contents">
+  {{ partial "functions/get_hook" (dict "hook" "toc-start" "context" .) }}
+  <div class="hb-scrollbar text-sm [hyphens:auto] sticky top-16 overflow-y-auto pr-4 pt-6 max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] -mr-4 rtl:-ml-4">
+    {{- with .Fragments.Headings -}}
+    <p class="mb-4 font-semibold tracking-tight">{{ $on_this_page }}</p>
+    {{- range . -}}
+    <ul>
+      {{- with .Headings -}}{{ template "toc-headings" (dict "headings" . "level" 0) }}{{- end -}}
+    </ul>
+    {{- end -}}
+    {{- end -}}
+    {{ partial "components/backlinks" . }}
+    {{ partial "functions/get_hook" (dict "hook" "toc-end" "context" .) }}
+  </div>
+</nav>
+{{- end -}}
+
+{{- define "toc-headings" -}}
+  {{- $headings := .headings -}}
+  {{- $level := .level -}}
+  {{- if ge $level 4 -}}{{ return }}{{- end -}}
+  {{- $padding := (mul $level 4) -}}
+  {{- $class := cond (eq $level 0) "font-semibold" (printf "pl-%d rtl:pr-%d" $padding $padding) -}}
+  {{- range $headings }}
+    {{- if .Title }}
+      <li class="my-2 scroll-my-6 scroll-py-6">
+        <a class="{{ $class }} inline-block text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-300 w-full break-words" href="#{{ anchorize .ID }}">
+          {{- .Title | plainify | htmlUnescape -}}
+        </a>
+      </li>
+    {{- end -}}
+    {{- with .Headings -}}
+      {{ template "toc-headings" (dict "headings" . "level" (add $level 1)) }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

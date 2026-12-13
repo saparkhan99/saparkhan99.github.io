@@ -1,10 +1,7 @@
 /* Photo / clip grids on project & publication pages */
 .media-grid {
-  width: min(60rem, calc(100vw - 2rem));
+  width: min(58rem, calc(100vw - 3rem));
   max-width: none;
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.35rem 1.25rem;
@@ -15,19 +12,27 @@
 .media-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .media-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .media-grid--single {
-  width: min(50rem, calc(100vw - 2rem));
+  width: min(50rem, calc(100vw - 3rem));
   grid-template-columns: 1fr;
 }
 .media-grid--square-clip {
-  width: min(38rem, calc(100vw - 2rem));
+  width: min(38rem, calc(100vw - 3rem));
+  grid-template-columns: 1fr;
+}
+.media-grid--table {
+  width: min(54rem, calc(100vw - 3rem));
+  grid-template-columns: 1fr;
+}
+.media-grid--table-narrow {
+  width: min(32rem, calc(100vw - 3rem));
   grid-template-columns: 1fr;
 }
 .media-grid--vertical-pair {
-  width: min(34rem, calc(100vw - 2rem));
+  width: min(34rem, calc(100vw - 3rem));
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .media-grid--clips, .media-grid--wide {
-  width: min(60rem, calc(100vw - 2rem));
+  width: min(58rem, calc(100vw - 3rem));
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
 
@@ -72,6 +77,10 @@
   background: #fff;
   padding: .5rem;
 }
+.media-grid--table .media-img--contain,
+.media-grid--table-narrow .media-img--contain {
+  padding: .9rem 1.1rem;
+}
 .media-img.media-img--portrait { aspect-ratio: 3 / 4; }
 .media-img.media-img--card { aspect-ratio: 4 / 5; }
 .media-img.media-img--square { aspect-ratio: 1 / 1; }
@@ -82,9 +91,16 @@
   background: #f8fafc;
   padding: .4rem;
 }
-.dark .media-img.media-img--map,
-.dark .media-img.media-img--contain {
+.dark .media-img.media-img--map {
   background: #1e293b;
+}
+.dark .media-img.media-img--contain {
+  background: #fff;
+}
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
 }
 .media-img--pos-top { object-position: center 20%; }
 .media-img--pos-bottom { object-position: center 78%; }
