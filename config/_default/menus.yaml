@@ -11,3 +11,6 @@ main:
   - name: Experience
     url: experience/
     weight: 20
+  - name: CV
+    url: /uploads/saparkhan_kassymbekov_cv.pdf
+    weight: 30

@@ -23,6 +23,9 @@ links:
     label: E-mail Me
   - icon: brands/github
     url: https://github.com/saparkhan99
+  - icon: academicons/cv
+    url: /uploads/saparkhan_kassymbekov_cv.pdf
+    label: CV
 
 interests:
   - End-to-end Autonomous Driving
