@@ -169,6 +169,10 @@ dialog#site-lightbox .lb-close:hover {
   display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: 2rem; align-items: center;
   padding: 2rem 0; border-bottom: 1px solid rgb(128 128 128 / .18);
 }
+.pubmedia-item--no-media {
+  grid-template-columns: 1fr;
+  padding: 1.35rem 0;
+}
 .pubmedia-item:last-child { border-bottom: 0; }
 .pubmedia-thumb a { display: block; }
 .pubmedia-thumb img, .pubmedia-thumb video {

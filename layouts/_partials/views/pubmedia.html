@@ -1,4 +1,4 @@
-{{/* Publication row: media thumbnail (teaser clip or featured image; empty if none) + citation, teaser text and links. */}}
+{{/* Publication row: media thumbnail (teaser clip or featured image; full-width if none) + citation, teaser text and links. */}}
 {{ $item := .item }}
 {{ $year := (time ($item.Params.event_start | default $item.Date)).Format "2006" }}
 {{ $pub := partial "functions/resolve_publication.html" $item }}
@@ -7,7 +7,9 @@
 {{ $video := $item.Resources.GetMatch $vname }}
 {{ $poster := $item.Resources.GetMatch (replace $vname (path.Ext $vname) ".jpg") }}
 {{ $img := partial "functions/get_featured_image.html" $item }}
-<div class="pubmedia-item">
+{{ $has_media := or $video $img }}
+<div class="pubmedia-item{{ if not $has_media }} pubmedia-item--no-media{{ end }}">
+  {{- if $has_media }}
   <div class="pubmedia-thumb">
     {{- if $video }}
       <a href="{{ $item.RelPermalink }}" aria-label="{{ $item.Title }}">
@@ -21,11 +23,12 @@
       <a href="{{ $item.RelPermalink }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ $item.Title }}"></a>
     {{- end -}}
   </div>
+  {{- end }}
   <div class="pubmedia-body">
     <a href="{{ $item.RelPermalink }}" class="pubmedia-title">{{ $item.Title }}</a>
     <div class="pubmedia-authors">{{ partial "page_metadata_authors" $item }}</div>
     <div class="pubmedia-venue">
-      {{ with $pub.display_short }}<em>{{ . | markdownify }}</em>, {{ end }}{{ $year }}
+      {{ with $pub.display_short }}<em>{{ . | markdownify }}</em>{{ if not (in . $year) }}, {{ $year }}{{ end }}{{ else }}{{ $year }}{{ end }}
       {{ with $item.Params.awards }}<span class="ml-1">{{ partial "components/award_badge.html" (dict "award" (index . 0) "page" $item "variant" "inline") }}</span>{{ end }}
     </div>
     {{ with $item.Params.teaser }}<p class="pubmedia-summary">{{ . | markdownify }}</p>{{ end }}
