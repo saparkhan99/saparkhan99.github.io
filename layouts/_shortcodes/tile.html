@@ -1,16 +1,22 @@
 {{/*
-  One grid item: a photo (opens full size on click) or a clip.
+  One grid item: a photo (opens in lightbox on click) or a clip.
   src     : file in the page bundle (.jpg/.png/.mp4)
   caption : text under the item (Markdown allowed)
   poster  : optional poster image for clips (defaults to <src>.jpg)
   loop    : "true" -> silent autoplaying loop (for short motion clips); otherwise player controls
   wide    : "true" -> spans two grid columns
-  fit     : "contain" -> show the whole image (diagrams/figures) instead of cropping to 4:3
+  fit     : "contain" -> show the whole image (diagrams/figures) instead of cropping
+  ratio   : "portrait" (3:4), "card" (4:5), "square" (1:1), "wide-photo" (16:10), "map" (2:3 contain)
+  pos     : "top" (center 20%) or "bottom" (center 78%)
 */}}
 {{- $src := .Get "src" -}}
 {{- $res := .Page.Resources.GetMatch $src -}}
 {{- if not $res }}{{ errorf "tile: %q not found in %s" $src .Page.File.Path }}{{ end -}}
 {{- $wide := eq (.Get "wide") "true" -}}
+{{- $ratio := .Get "ratio" | default "" -}}
+{{- $pos := .Get "pos" | default "" -}}
+{{- $fit := .Get "fit" | default "" -}}
+{{- $capPlain := .Get "caption" | default $src | markdownify | plainify -}}
 <figure class="media-tile{{ if $wide }} media-tile--wide{{ end }}">
 {{- if eq $res.MediaType.MainType "video" -}}
   {{- $posterName := .Get "poster" | default (replace $src (path.Ext $src) ".jpg") -}}
@@ -23,9 +29,9 @@
     <source src="{{ $res.RelPermalink }}" type="video/mp4">
   </video>
 {{- else -}}
-  {{- $thumb := $res.Fit "900x900 jpg q80" -}}
-  <a href="{{ $res.RelPermalink }}" target="_blank" rel="noopener">
-    <img class="media-img{{ if eq (.Get "fit") "contain" }} media-img--contain{{ end }}" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ .Get "caption" | default $src | markdownify | plainify }}">
+  {{- $thumb := $res.Fit "1000x1000 jpg q82" -}}
+  <a href="{{ $res.RelPermalink }}" target="_blank" rel="noopener" data-lightbox="1" data-caption="{{ $capPlain }}">
+    <img class="media-img{{ if eq $fit "contain" }} media-img--contain{{ end }}{{ with $ratio }} media-img--{{ . }}{{ end }}{{ with $pos }} media-img--pos-{{ . }}{{ end }}" src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $capPlain }}">
   </a>
 {{- end -}}
 {{- with .Get "caption" }}

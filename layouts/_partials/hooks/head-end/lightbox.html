@@ -1,0 +1,25 @@
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const dlg = document.createElement('dialog');
+  dlg.id = 'site-lightbox';
+  dlg.innerHTML = '<div class="lb-frame"><button type="button" class="lb-close" aria-label="Close">&times;</button><img alt=""><div class="lb-caption"></div></div>';
+  document.body.appendChild(dlg);
+  const img = dlg.querySelector('img');
+  const cap = dlg.querySelector('.lb-caption');
+  const close = () => dlg.close();
+  dlg.querySelector('.lb-close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-lightbox], .award-photos a');
+    if (!a) return;
+    e.preventDefault();
+    img.src = a.href;
+    const alt = a.querySelector('img')?.alt || '';
+    const text = a.dataset.caption || alt;
+    img.alt = alt;
+    cap.textContent = text;
+    cap.style.display = text ? '' : 'none';
+    dlg.showModal();
+  });
+});
+</script>
