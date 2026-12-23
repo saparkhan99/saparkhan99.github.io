@@ -22,7 +22,7 @@ links:
   - icon: at-symbol
     url: mailto:saparkhan.kassymbek@kaist.ac.kr
     label: E-mail Me
-  - icon: academicons/google-scholar
+  - icon: hero/academic-cap
     url: https://scholar.google.com/citations?user=2WZ9uGAAAAAJ&hl=en
     label: Google Scholar
   - icon: brands/github
